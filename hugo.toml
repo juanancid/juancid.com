@@ -1,0 +1,29 @@
+baseURL = "https://juancid.com/"
+languageCode = "es-es"
+title = "Walking the Stack"
+timeZone = "Europe/Madrid"
+enableRobotsTXT = true
+
+[taxonomies]
+  category = "categories"
+  tag = "tags"
+
+[permalinks.taxonomy]
+  categories = "/category/:slug/"
+  tags = "/tag/:slug/"
+[permalinks.term]
+  categories = "/category/:slug/"
+  tags = "/tag/:slug/"
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[outputs]
+  home = ["html", "rss"]
+
+[pagination]
+  pagerSize = 10
+  path = "page"
+
+[markup.goldmark.extensions.typographer]
+  disable = true

@@ -1,0 +1,4 @@
+---
+title: "TomaDeDecisiones"
+slug: "tomadedecisiones"
+---

@@ -1,0 +1,4 @@
+---
+title: "TrabajoEnEquipo"
+slug: "trabajoenequipo"
+---

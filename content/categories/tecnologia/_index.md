@@ -1,0 +1,4 @@
+---
+title: "Tecnología"
+slug: "tecnologia"
+---

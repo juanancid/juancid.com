@@ -1,0 +1,4 @@
+---
+title: "TrabajoEficiente"
+slug: "trabajoeficiente"
+---

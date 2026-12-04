@@ -1,0 +1,4 @@
+---
+title: "EficienciaLaboral"
+slug: "eficiencialaboral"
+---

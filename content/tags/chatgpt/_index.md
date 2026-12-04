@@ -1,0 +1,4 @@
+---
+title: "ChatGPT"
+slug: "chatgpt"
+---
