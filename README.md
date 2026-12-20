@@ -24,18 +24,18 @@ flowchart LR
 
 ## Build it
 
-Hugo **v0.170.1**, the standard edition, pinned on purpose and upgraded on purpose. Download it from the [release page](https://github.com/gohugoio/hugo/releases/tag/v0.170.1), verify it against that release's `hugo_0.170.1_checksums.txt`, and drop the binary in `bin/` (ignored by git).
+Hugo **v0.170.1**, the standard edition, pinned on purpose and upgraded on purpose. One script is the build, here and on the host: it downloads that release into `bin/` (ignored by git) if it is not there, verifies it against the release's checksum, builds into `public/` and runs the checks.
 
 ```sh
+sh tools/build.sh                        # the build, checks included
 bin/hugo server                          # preview at http://localhost:1313
-bin/hugo --cleanDestinationDir           # build into public/
-python3 -I tools/check_site.py           # the checks every build must pass
 ```
 
 `check_site.py` fails the build when:
 
 - a URL listed in [`legacy-urls.txt`](legacy-urls.txt) no longer resolves: links shared since 2022 keep working;
-- a draft is anywhere in `content/`.
+- a draft is anywhere in `content/`;
+- any local link, image or stylesheet in the built pages does not resolve.
 
 ## What lives where
 
@@ -44,8 +44,9 @@ python3 -I tools/check_site.py           # the checks every build must pass
 | `content/posts/` | One Markdown file per post, front matter included |
 | `content/*.md` | The pages: about, contact |
 | `content/categories/`, `content/tags/` | Taxonomy pages, served at `/category/…` and `/tag/…` |
-| `static/wp-content/uploads/` | The images, at the paths WordPress gave them |
-| `layouts/` | The theme, written by hand, no theme module |
+| `assets/wp-content/uploads/` | The images as originals, served at the paths WordPress gave them; readers get WebP at their screen's width |
+| `layouts/`, `assets/css/` | The theme, written by hand, no theme module, no web fonts |
+| `static/` | `_headers` and the favicon; `_redirects` is generated from every page's old addresses |
 | `hugo.toml` | Site configuration and the permalink scheme |
 | `legacy-urls.txt` | Every URL the WordPress site served, checked on every build |
 | `tools/` | The scripts below |
@@ -54,7 +55,8 @@ python3 -I tools/check_site.py           # the checks every build must pass
 
 | Script | When it runs | What it does |
 |---|---|---|
-| [`check_site.py`](tools/check_site.py) | Every build | Legacy URLs resolve, no drafts |
+| [`build.sh`](tools/build.sh) | Every build | The pinned Hugo, checksum verified, then the build and the checks |
+| [`check_site.py`](tools/check_site.py) | Every build | Legacy URLs resolve, no drafts, no broken local link or image |
 | [`import_wxr.py`](tools/import_wxr.py) | Once, at the migration | WordPress export (WXR) → Markdown, taking only published posts and the media they use |
 | [`check_parity.py`](tools/check_parity.py) | Once, at the migration | Every post's visible text identical to the WordPress original, every URL and image present |
 
