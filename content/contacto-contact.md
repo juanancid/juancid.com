@@ -41,4 +41,4 @@ Me puedes encontrar también por aquí si es un tema más profesional. / You can
 
 ### Nota / Note
 
-No envío newsletters ni recojo datos personales. Este es un espacio personal y tranquilo, sin distracciones. / No newsletter, no tracking — just a quiet, personal space.
+No envío newsletters ni recojo datos personales. Este es un espacio personal y tranquilo, sin distracciones. / No newsletter, no cookies, no personal data — just a quiet, personal space.
