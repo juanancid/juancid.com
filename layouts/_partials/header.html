@@ -1,0 +1,12 @@
+<header class="site-header">
+  <a class="brand" href="/" aria-label="{{ site.Params.author }}, inicio"><span class="brand-name">{{ site.Params.author }}</span><span class="brand-blog">{{ site.Title }}</span></a>
+  <nav aria-label="Principal">
+    <ul>
+    {{- $cur := . }}
+    {{- range site.Menus.main }}
+      {{- $active := or ($cur.IsMenuCurrent "main" .) (and (eq .PageRef "/") ($cur.IsPage) (eq $cur.Section "posts")) }}
+      <li><a href="{{ .URL }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+    {{- end }}
+    </ul>
+  </nav>
+</header>

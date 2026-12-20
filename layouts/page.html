@@ -1,0 +1,28 @@
+{{ define "main" }}
+<article class="post">
+  <header class="post-header">
+    {{- if eq .Section "posts" }}
+    {{- with .GetTerms "categories" }}{{ with index . 0 }}<p class="eyebrow"><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></p>{{ end }}{{ end }}
+    {{- end }}
+    <h1>{{ .Title }}</h1>
+    {{- if eq .Section "posts" }}
+    <p class="meta">{{ partial "date.html" .Date }} · {{ .ReadingTime }} min de lectura</p>
+    {{- end }}
+  </header>
+  {{- with .Params.image }}
+  <figure class="hero">{{ partial "img.html" (dict "src" . "alt" "" "eager" true "sizes" "(min-width: 52rem) 50rem, 100vw") }}</figure>
+  {{- end }}
+  <div class="prose">
+  {{ .Content }}
+  </div>
+  {{- if eq .Section "posts" }}
+  {{- with .GetTerms "tags" }}
+  <ul class="tags" aria-label="Etiquetas">{{ range . }}<li><a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a></li>{{ end }}</ul>
+  {{- end }}
+  <nav class="pager" aria-label="Más artículos">
+    {{- with .NextInSection }}<a class="prev" href="{{ .RelPermalink }}"><span>Más reciente</span>{{ .Title }}</a>{{ end }}
+    {{- with .PrevInSection }}<a class="next" href="{{ .RelPermalink }}"><span>Anterior</span>{{ .Title }}</a>{{ end }}
+  </nav>
+  {{- end }}
+</article>
+{{ end }}

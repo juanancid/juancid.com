@@ -1,8 +1,31 @@
 baseURL = "https://juancid.com/"
-languageCode = "es-es"
+locale = "es-ES"
+defaultContentLanguage = "es"
 title = "Walking the Stack"
 timeZone = "Europe/Madrid"
 enableRobotsTXT = true
+
+[params]
+  author = "Juanan Cid"
+  description = "Ingeniero de software, curioso por naturaleza, obsesionado con el código limpio y fan de los sistemas simples."
+  blurb = "Aquí comparto ideas sobre desarrollo profesional, trabajo remoto, productividad, herramientas para ingenieros y, a veces, experimentos técnicos como mis proyectos personales de videojuegos."
+  email = "yo@juancid.com"
+  x = "https://x.com/juanancid"
+  linkedin = "https://www.linkedin.com/in/juanancid/"
+  github = "https://github.com/juanancid"
+
+[[menus.main]]
+  name = "Blog"
+  pageRef = "/"
+  weight = 10
+[[menus.main]]
+  name = "Sobre mí"
+  pageRef = "/acerca-de-about"
+  weight = 20
+[[menus.main]]
+  name = "Contacto"
+  pageRef = "/contacto-contact"
+  weight = 30
 
 [taxonomies]
   category = "categories"
@@ -18,12 +41,31 @@ enableRobotsTXT = true
 [markup.goldmark.renderer]
   unsafe = true
 
+[markup.goldmark.extensions.typographer]
+  disable = true
+
+[markup.highlight]
+  noClasses = false
+
+[imaging]
+  resampleFilter = "Lanczos"
+  [imaging.jpeg]
+    quality = 80
+  [imaging.webp]
+    quality = 80
+
+# Cloudflare Pages reads _redirects: real 301s for every alias and for the WordPress feed.
+[mediaTypes."text/redirects"]
+  delimiter = ""
+[outputFormats.redirects]
+  baseName = "_redirects"
+  mediaType = "text/redirects"
+  isPlainText = true
+  notAlternative = true
+
 [outputs]
-  home = ["html", "rss"]
+  home = ["html", "rss", "redirects"]
 
 [pagination]
   pagerSize = 10
   path = "page"
-
-[markup.goldmark.extensions.typographer]
-  disable = true

@@ -1,0 +1,30 @@
+{{ define "main" }}
+<section class="intro">
+  <h1>Hola, soy Juanan Cid.</h1>
+  <p>{{ site.Params.description }}</p>
+  <p>{{ site.Params.blurb }}</p>
+</section>
+{{- $posts := where site.RegularPages "Section" "posts" }}
+{{- with index $posts 0 }}
+<article class="latest">
+  <p class="eyebrow">Lo último</p>
+  <a class="latest-link" href="{{ .RelPermalink }}">
+    {{- with .Params.image }}{{ partial "img.html" (dict "src" . "alt" "" "eager" true "class" "latest-img") }}{{ end }}
+    <h2>{{ .Title }}</h2>
+  </a>
+  <p class="meta">{{ partial "date.html" .Date }} · {{ .ReadingTime }} min</p>
+  <p class="summary">{{ .Summary | plainify | htmlUnescape | truncate 220 }}</p>
+</article>
+{{- end }}
+<section class="archive" aria-label="Todos los artículos">
+  <h2 class="eyebrow">Archivo · {{ len $posts }} artículos</h2>
+  {{- range ($posts | after 1).GroupByDate "2006" }}
+  <h3 class="year">{{ .Key }}</h3>
+  <ul class="posts">
+    {{- range .Pages }}
+    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format "2 Jan" }}</time></li>
+    {{- end }}
+  </ul>
+  {{- end }}
+</section>
+{{ end }}

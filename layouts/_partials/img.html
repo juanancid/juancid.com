@@ -1,0 +1,24 @@
+{{- /* A responsive image from an original in assets/. The original stays served at its
+       WordPress URL; readers download a WebP at the width their screen needs. */ -}}
+{{- $src := strings.TrimPrefix "/" .src -}}
+{{- with resources.Get $src -}}
+  {{- $orig := . -}}
+  {{- $orig.Publish -}}
+  {{- if in (slice "image/jpeg" "image/png" "image/webp") $orig.MediaType.Type -}}
+    {{- $set := slice -}}
+    {{- $fallback := "" -}}
+    {{- range slice 480 800 1200 1600 -}}
+      {{- if le . $orig.Width -}}
+        {{- $r := $orig.Resize (printf "%dx webp" .) -}}
+        {{- $set = $set | append (printf "%s %dw" $r.RelPermalink .) -}}
+        {{- $fallback = $r -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if not $fallback -}}{{- $fallback = $orig.Resize (printf "%dx webp" $orig.Width) -}}{{- $set = slice (printf "%s %dw" $fallback.RelPermalink $orig.Width) -}}{{- end -}}
+    <img src="{{ $fallback.RelPermalink }}" srcset="{{ delimit $set ", " }}" sizes="{{ $.sizes | default "(min-width: 44rem) 42rem, 100vw" }}" width="{{ $orig.Width }}" height="{{ $orig.Height }}" alt="{{ $.alt }}"{{ if $.eager }} fetchpriority="high"{{ else }} loading="lazy"{{ end }} decoding="async"{{ with $.class }} class="{{ . }}"{{ end }}>
+  {{- else -}}
+    <img src="{{ $orig.RelPermalink }}" alt="{{ $.alt }}" loading="lazy">
+  {{- end -}}
+{{- else -}}
+  {{- errorf "image not found in assets: %s" $.src -}}
+{{- end -}}

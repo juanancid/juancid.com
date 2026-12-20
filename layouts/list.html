@@ -1,0 +1,28 @@
+{{ define "main" }}
+<section class="archive">
+  <p class="eyebrow">{{ with .Data.Singular }}{{ if eq . "category" }}Categoría{{ else if eq . "tag" }}Etiqueta{{ end }}{{ end }}</p>
+  <h1>{{ if eq .Kind "term" }}{{ if eq .Data.Singular "tag" }}#{{ end }}{{ end }}{{ .Title }}</h1>
+  {{- if eq .Kind "taxonomy" }}
+  <ul class="terms">
+    {{- range .Data.Terms.Alphabetical }}
+    <li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a> <span>{{ .Count }}</span></li>
+    {{- end }}
+  </ul>
+  {{- else }}
+  {{- $pages := .Pages }}
+  {{- if .IsHome }}{{ $pages = where site.RegularPages "Section" "posts" }}{{ end }}
+  {{- $pag := .Paginate $pages }}
+  <ul class="posts">
+    {{- range $pag.Pages }}
+    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format "Jan 2006" }}</time></li>
+    {{- end }}
+  </ul>
+  {{- if gt $pag.TotalPages 1 }}
+  <nav class="pager" aria-label="Páginas">
+    {{- with $pag.Prev }}<a class="prev" href="{{ .URL }}"><span>←</span>Más recientes</a>{{ end }}
+    {{- with $pag.Next }}<a class="next" href="{{ .URL }}"><span>→</span>Anteriores</a>{{ end }}
+  </nav>
+  {{- end }}
+  {{- end }}
+</section>
+{{ end }}
