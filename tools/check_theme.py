@@ -14,6 +14,7 @@ import http.server
 import json
 import os
 import pathlib
+import signal
 import subprocess
 import sys
 import tempfile
@@ -27,7 +28,7 @@ PAGES = {
     "post-english": "/2025/05/26/from-clean-code-to-clear-models-my-takeaways-from-domain-driven-design/",
     "post-code": "/2022/06/27/sistema-de-tipos-de-datos/",
     "about": "/acerca-de-about/",
-    "contact": "/contacto-contact/",
+    "about-english": "/about/",
     "category": "/category/desarrollo-profesional/",
     "tag": "/tag/sostenibilidadcorporativa/",
     "all-categories": "/category/categories/",
@@ -176,6 +177,7 @@ def look(base, dark, shots):
 
 
 def main():
+    signal.alarm(90)  # a page that never answers ends the check, it does not hang it
     shots = pathlib.Path(sys.argv[2]) if sys.argv[1:2] == ["--shots"] else None
     if shots:
         shots.mkdir(parents=True, exist_ok=True)

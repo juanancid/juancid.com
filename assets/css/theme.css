@@ -46,6 +46,7 @@
 .post-header .eyebrow { margin-bottom: .75rem; }
 .post-header .eyebrow a { color: inherit; }
 .post-header .eyebrow a::first-letter { text-transform: uppercase; }
+.post-header .meta a { color: inherit; }
 .post-header .meta { margin-top: 1.1rem; }
 .post > .hero { padding: 0; margin: 2.5rem auto 0; }
 .post > .hero, .prose, .tags, .pager { width: calc(100% - 2.5rem); max-width: 38rem; margin-inline: auto; }

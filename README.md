@@ -42,7 +42,7 @@ bin/hugo server                          # preview at http://localhost:1313
 | Path | What it holds |
 |---|---|
 | `content/posts/` | One Markdown file per post, front matter included |
-| `content/*.md` | The pages: about, contact |
+| `content/*.md` | The page about the author and how to reach him, in Spanish and in English |
 | `content/categories/`, `content/tags/` | Taxonomy pages, served at `/category/…` and `/tag/…` |
 | `assets/wp-content/uploads/` | The images as originals, served at the paths WordPress gave them; readers get WebP at their screen's width |
 | `layouts/`, `assets/css/` | The theme, written by hand, no theme module: `base.css` is what any theme needs, `theme.css` is the look, the archive as layers, one colour per year for good, the rule in `layouts/_partials/layer.html` |

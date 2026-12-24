@@ -6,6 +6,10 @@
 <meta name="description" content="{{ $desc }}">
 <meta name="author" content="{{ site.Params.author }}">
 <link rel="canonical" href="{{ .Permalink }}">
+{{- with .Params.other }}
+<link rel="alternate" hreflang="{{ cond (eq $.Params.textlang "en") "es" "en" }}" href="{{ . | absURL }}">
+<link rel="alternate" hreflang="{{ cond (eq $.Params.textlang "en") "en" "es" }}" href="{{ $.Permalink }}">
+{{- end }}
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="{{ site.Params.themeLight }}" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="{{ site.Params.themeDark }}" media="(prefers-color-scheme: dark)">

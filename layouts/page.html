@@ -5,6 +5,9 @@
     {{- partial "category.html" . }}
     {{- end }}
     <h1>{{ .Title }}</h1>
+    {{- with .Params.other }}
+    <p class="meta">{{ if eq $.Params.textlang "en" }}<a href="{{ . }}" lang="es" hreflang="es">En español</a>{{ else }}<a href="{{ . }}" lang="en" hreflang="en">In English</a>{{ end }}</p>
+    {{- end }}
     {{- if eq .Section "posts" }}
     <p class="meta" lang="es">{{ partial "date.html" .Date }} · {{ .ReadingTime }} min de lectura</p>
     {{- end }}

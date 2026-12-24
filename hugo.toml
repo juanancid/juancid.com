@@ -27,8 +27,10 @@ enableRobotsTXT = true
   pageRef = "/acerca-de-about"
   weight = 20
 [[menus.main]]
-  name = "Contacto"
-  pageRef = "/contacto-contact"
+  name = "About"
+  pageRef = "/about"
+  [menus.main.params]
+    lang = "en"
   weight = 30
 
 [taxonomies]
