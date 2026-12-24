@@ -57,7 +57,7 @@ It’s just pure joy.
 
 🎥 **Watch the ad here** →
 
-{{< youtube c7z-umfRKHs >}}
+{{< youtube id="c7z-umfRKHs" loading="lazy" title="Maze Adventure v0.7.8, 1" >}}
 
 ---
 
@@ -67,7 +67,7 @@ Of course. This is the actual gameplay update (v0.7.8) and what the game really 
 
 ▶️ **Devlog 7 — Watch Maze Adventure with Music for the First Time**:
 
-{{< youtube JBwgBQ9wyG0 >}}
+{{< youtube id="JBwgBQ9wyG0" loading="lazy" title="Maze Adventure v0.7.8, 2" >}}
 
 ---
 

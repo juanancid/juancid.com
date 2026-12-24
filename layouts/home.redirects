@@ -4,3 +4,18 @@
 {{ . }} {{ $to }} 301
 {{ strings.TrimSuffix "/" . }}/ {{ $to }} 301
 {{- end }}{{ end }}
+
+{{- range where site.RegularPages "Section" "posts" }}
+{{ .RelPermalink }}feed/ {{ .RelPermalink }} 301
+{{- end }}
+{{- range (where site.RegularPages "Section" "posts").GroupByDate "2006" }}
+/{{ .Key }}/ /#y{{ .Key }} 301
+{{- end }}
+{{- range (where site.RegularPages "Section" "posts").GroupByDate "2006/01" }}
+/{{ .Key }}/ /#y{{ substr .Key 0 4 }} 301
+{{- end }}
+/comments/feed/ /index.xml 301
+/category/:name/feed/ /category/:name/index.xml 301
+/tag/:name/feed/ /tag/:name/index.xml 301
+/author/* /acerca-de-about/ 301
+/page/* / 301

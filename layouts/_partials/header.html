@@ -1,12 +1,22 @@
-<header class="site-header">
-  <a class="brand" href="/" aria-label="{{ site.Params.author }}, inicio"><span class="brand-name">{{ site.Params.author }}</span><span class="brand-blog">{{ site.Title }}</span></a>
+{{- $posts := where site.RegularPages "Section" "posts" }}
+<header lang="es" class="side">
+  <a class="brand" href="/">{{ site.Title }}</a>
+  <p class="by">{{ site.Params.author }}</p>
   <nav aria-label="Principal">
     <ul>
     {{- $cur := . }}
     {{- range site.Menus.main }}
-      {{- $active := or ($cur.IsMenuCurrent "main" .) (and (eq .PageRef "/") ($cur.IsPage) (eq $cur.Section "posts")) }}
-      <li><a href="{{ .URL }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+      {{- $here := $cur.IsMenuCurrent "main" . }}{{ $inside := and (eq .PageRef "/") $cur.IsPage (eq $cur.Section "posts") }}
+      <li><a href="{{ .URL }}"{{ if $here }} aria-current="page"{{ else if $inside }} aria-current="true"{{ end }}>{{ .Name }}</a></li>
     {{- end }}
     </ul>
   </nav>
+  {{- if not .IsPage }}
+  <nav class="index" aria-label="Archivo">
+    <h2>Años</h2>
+    <ul>{{ range $posts.GroupByDate "2006" }}<li><a href="/#y{{ .Key }}">{{ .Key }} <span>{{ len .Pages }}</span></a></li>{{ end }}</ul>
+    <h2>Categorías</h2>
+    <ul>{{ range site.Taxonomies.categories.ByCount }}{{ if ne .Page.RelPermalink "/category/sin-categoria/" }}<li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle | strings.FirstUpper }} <span>{{ .Count }}</span></a></li>{{ end }}{{ end }}</ul>
+  </nav>
+  {{- end }}
 </header>

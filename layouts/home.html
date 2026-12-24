@@ -7,24 +7,35 @@
 {{- $posts := where site.RegularPages "Section" "posts" }}
 {{- with index $posts 0 }}
 <article class="latest">
-  <p class="eyebrow">Lo último</p>
-  <a class="latest-link" href="{{ .RelPermalink }}">
-    {{- with .Params.image }}{{ partial "img.html" (dict "src" . "alt" "" "eager" true "class" "latest-img") }}{{ end }}
-    <h2>{{ .Title }}</h2>
-  </a>
-  <p class="meta">{{ partial "date.html" .Date }} · {{ .ReadingTime }} min</p>
-  <p class="summary">{{ .Summary | plainify | htmlUnescape | truncate 220 }}</p>
+  <h2><a href="{{ .RelPermalink }}"{{ with .Params.textlang }} lang="{{ . }}"{{ end }}>{{ .Title }}</a></h2>
+  <p>{{ .Summary | plainify | htmlUnescape | truncate 200 "…" }}</p>
+  <p class="meta">{{ partial "date.html" .Date }}</p>
 </article>
 {{- end }}
-<section class="archive" aria-label="Todos los artículos">
-  <h2 class="eyebrow">Archivo · {{ len $posts }} artículos</h2>
-  {{- range ($posts | after 1).GroupByDate "2006" }}
-  <h3 class="year">{{ .Key }}</h3>
+<p class="find" hidden><label for="q">Buscar por título</label><input id="q" type="search" autocomplete="off"><span id="n" role="status"></span></p>
+{{- range $posts.GroupByDate "2006" }}
+<section class="year" id="y{{ .Key }}">
+  <h2>{{ .Key }}</h2>
   <ul class="posts">
     {{- range .Pages }}
-    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format "2 Jan" }}</time></li>
+    <li><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format "2 Jan" }}</time>{{ partial "post-link.html" . }}</li>
     {{- end }}
   </ul>
-  {{- end }}
 </section>
+{{- end }}
+<script>
+{
+  const q = document.getElementById("q"), n = document.getElementById("n");
+  const plain = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const rows = [...document.querySelectorAll(".year li")].map((li) => [li, plain(li.textContent)]);
+  document.querySelector(".find").hidden = false;
+  q.addEventListener("input", () => {
+    const words = plain(q.value).split(/\s+/).filter(Boolean);
+    let left = 0;
+    for (const [li, text] of rows) { li.hidden = !words.every((w) => text.includes(w)); left += !li.hidden; }
+    for (const y of document.querySelectorAll(".year")) y.hidden = !y.querySelector("li:not([hidden])");
+    n.textContent = words.length ? (left === 1 ? "1 artículo" : left + " artículos") : "";
+  });
+}
+</script>
 {{ end }}

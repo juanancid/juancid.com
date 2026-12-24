@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="{{ site.Language.Locale }}">
+<html lang="{{ .Params.textlang | default site.Language.Locale }}">
 <head>
 {{ partial "head.html" . }}
 </head>
 <body>
-<a class="skip" href="#main">Saltar al contenido</a>
-<div class="wrap">
+<a class="skip" lang="es" href="#main">Saltar al contenido</a>
+<div class="wrap{{ if .IsPage }} reading{{ end }}">
 {{ partial "header.html" . }}
 <main id="main">
 {{ block "main" . }}{{ end }}
