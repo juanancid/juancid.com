@@ -1,11 +1,12 @@
-<header class="site-header">
-  <a class="brand" href="/" aria-label="{{ site.Params.author }}, inicio"><span class="brand-name">{{ site.Params.author }}</span><span class="brand-blog">{{ site.Title }}</span></a>
+<header lang="es" class="site-header">
+  <a class="brand" href="/">{{ site.Title }}</a>
+  <p class="by">{{ site.Params.author }}</p>
   <nav aria-label="Principal">
     <ul>
     {{- $cur := . }}
     {{- range site.Menus.main }}
-      {{- $active := or ($cur.IsMenuCurrent "main" .) (and (eq .PageRef "/") ($cur.IsPage) (eq $cur.Section "posts")) }}
-      <li><a href="{{ .URL }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+      {{- $here := $cur.IsMenuCurrent "main" . }}{{ $inside := and (eq .PageRef "/") $cur.IsPage (eq $cur.Section "posts") }}
+      <li><a href="{{ .URL }}"{{ if $here }} aria-current="page"{{ else if $inside }} aria-current="true"{{ end }}>{{ .Name }}</a></li>
     {{- end }}
     </ul>
   </nav>

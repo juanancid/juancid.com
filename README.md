@@ -45,8 +45,8 @@ bin/hugo server                          # preview at http://localhost:1313
 | `content/*.md` | The pages: about, contact |
 | `content/categories/`, `content/tags/` | Taxonomy pages, served at `/category/…` and `/tag/…` |
 | `assets/wp-content/uploads/` | The images as originals, served at the paths WordPress gave them; readers get WebP at their screen's width |
-| `layouts/`, `assets/css/` | The theme, written by hand, no theme module, no web fonts |
-| `static/` | `_headers` and the favicon; `_redirects` is generated from every page's old addresses |
+| `layouts/`, `assets/css/` | The theme, written by hand, no theme module: `base.css` is what any theme needs, `theme.css` is the look, a front page led by the latest post |
+| `static/` | `_headers`, the favicon, the picture for shared links, the font files (Newsreader, SIL Open Font License, cut to Latin); `_redirects` is generated from every page's old addresses |
 | `hugo.toml` | Site configuration and the permalink scheme |
 | `legacy-urls.txt` | Every URL the WordPress site served, checked on every build |
 | `tools/` | The scripts below |
@@ -57,6 +57,7 @@ bin/hugo server                          # preview at http://localhost:1313
 |---|---|---|
 | [`build.sh`](tools/build.sh) | Every build | The pinned Hugo, checksum verified, then the build and the checks |
 | [`check_site.py`](tools/check_site.py) | Every build | Legacy URLs resolve, no drafts, no broken local link or image |
+| [`check_theme.py`](tools/check_theme.py) | By hand, after a change of theme | Opens the site in a headless Chromium at four widths, light and dark: sideways scroll, contrast, tap size, images, fonts |
 | [`import_wxr.py`](tools/import_wxr.py) | Once, at the migration | WordPress export (WXR) → Markdown, taking only published posts and the media they use |
 | [`check_parity.py`](tools/check_parity.py) | Once, at the migration | Every post's visible text identical to the WordPress original, every URL and image present |
 

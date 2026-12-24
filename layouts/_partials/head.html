@@ -13,7 +13,7 @@
 <meta property="og:title" content="{{ cond .IsHome site.Params.author .Title }}">
 <meta property="og:description" content="{{ $desc }}">
 <meta property="og:url" content="{{ .Permalink }}">
-<meta property="og:locale" content="es_ES">
+<meta property="og:locale" content="{{ cond (eq .Params.textlang "en") "en_US" "es_ES" }}">
 <meta property="og:type" content="{{ cond .IsPage "article" "website" }}">
 {{- with .Params.image }}{{ with resources.Get (strings.TrimPrefix "/" .) }}{{ with .Resize "1200x jpg" }}
 <meta property="og:image" content="{{ .Permalink }}">
@@ -21,7 +21,10 @@
 <meta property="og:image:height" content="{{ .Height }}">
 <meta name="twitter:card" content="summary_large_image">
 {{- end }}{{ end }}{{ else }}
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="{{ "/share.png" | absURL }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 {{- end }}
 <meta name="twitter:creator" content="@juanancid">
 {{- if .IsPage }}

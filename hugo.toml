@@ -7,6 +7,10 @@ enableRobotsTXT = true
 
 [params]
   author = "Juanan Cid"
+  tagline = "Clean code, remote work, professional growth — one layer at a time."
+  themeLight = "#ffffff"
+  themeDark = "#131314"
+  fontPreload = ["newsreader.woff2"]
   description = "Ingeniero de software, curioso por naturaleza, obsesionado con el código limpio y fan de los sistemas simples."
   blurb = "Aquí comparto ideas sobre desarrollo profesional, trabajo remoto, productividad, herramientas para ingenieros y, a veces, experimentos técnicos como mis proyectos personales de videojuegos."
   email = "yo@juancid.com"
@@ -69,3 +73,7 @@ enableRobotsTXT = true
 [pagination]
   pagerSize = 10
   path = "page"
+
+# Videos load when they are reached, from the domain that sets no cookies until play.
+[privacy.youtube]
+  privacyEnhanced = true

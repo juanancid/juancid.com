@@ -1,28 +1,34 @@
 {{ define "main" }}
-<section class="intro">
+<section class="author">
   <h1>Hola, soy Juanan Cid.</h1>
-  <p>{{ site.Params.description }}</p>
-  <p>{{ site.Params.blurb }}</p>
+  <p>{{ site.Params.description }} {{ site.Params.blurb }}</p>
 </section>
 {{- $posts := where site.RegularPages "Section" "posts" }}
 {{- with index $posts 0 }}
-<article class="latest">
-  <p class="eyebrow">Lo último</p>
-  <a class="latest-link" href="{{ .RelPermalink }}">
-    {{- with .Params.image }}{{ partial "img.html" (dict "src" . "alt" "" "eager" true "class" "latest-img") }}{{ end }}
-    <h2>{{ .Title }}</h2>
-  </a>
-  <p class="meta">{{ partial "date.html" .Date }} · {{ .ReadingTime }} min</p>
-  <p class="summary">{{ .Summary | plainify | htmlUnescape | truncate 220 }}</p>
+<article class="lead"{{ with .Params.textlang }} lang="{{ . }}"{{ end }}>
+  <div>
+    <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+    <p class="opening">{{ .Summary | plainify | htmlUnescape | truncate 230 "…" }}</p>
+    <p class="meta" lang="es">{{ partial "date.html" .Date }}</p>
+  </div>
+  {{- with .Params.image }}{{ partial "img.html" (dict "src" . "alt" "" "eager" true "sizes" "(min-width: 60rem) 30rem, 100vw") }}{{ end }}
 </article>
 {{- end }}
-<section class="archive" aria-label="Todos los artículos">
-  <h2 class="eyebrow">Archivo · {{ len $posts }} artículos</h2>
-  {{- range ($posts | after 1).GroupByDate "2006" }}
-  <h3 class="year">{{ .Key }}</h3>
+<section class="recent" id="y{{ (index $posts 0).Date.Year }}" aria-label="Artículos recientes">
+  {{- range first 3 (after 1 $posts) }}
+  <article{{ with .Params.textlang }} lang="{{ . }}"{{ end }}>
+    <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+    <p>{{ .Summary | plainify | htmlUnescape | truncate 180 "…" }}</p>
+    <p class="meta" lang="es">{{ partial "date.html" .Date }}</p>
+  </article>
+  {{- end }}
+</section>
+<section class="years" aria-label="Archivo">
+  {{- range (after 4 $posts).GroupByDate "2006" }}
+  <h2 id="y{{ .Key }}">{{ .Key }}</h2>
   <ul class="posts">
     {{- range .Pages }}
-    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format "2 Jan" }}</time></li>
+    <li>{{ partial "post-link.html" . }} <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format "2 Jan" }}</time></li>
     {{- end }}
   </ul>
   {{- end }}
