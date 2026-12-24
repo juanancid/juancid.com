@@ -1,7 +1,7 @@
 {{ define "main" }}
-<section class="archive">
+<section class="archive band">
   <p class="eyebrow">{{ with .Data.Singular }}{{ if eq . "category" }}Categoría{{ else if eq . "tag" }}Etiqueta{{ end }}{{ end }}</p>
-  <h1>{{ if eq .Kind "term" }}{{ if eq .Data.Singular "tag" }}#{{ end }}{{ end }}{{ .Title }}</h1>
+  <h1>{{ if eq .Kind "term" }}{{ if eq .Data.Singular "tag" }}#{{ end }}{{ end }}{{ if eq .Data.Singular "tag" }}{{ .Title }}{{ else }}{{ if eq .Kind "taxonomy" }}{{ if eq .Data.Singular "category" }}Categorías{{ else }}Etiquetas{{ end }}{{ else }}{{ .Title | strings.FirstUpper }}{{ end }}{{ end }}</h1>
   {{- if eq .Kind "taxonomy" }}
   <ul class="terms">
     {{- range .Data.Terms.Alphabetical }}
@@ -14,7 +14,7 @@
   {{- $pag := .Paginate $pages }}
   <ul class="posts">
     {{- range $pag.Pages }}
-    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format "Jan 2006" }}</time></li>
+    <li class="l{{ partial "layer.html" .Date.Year }}">{{ partial "post-link.html" . }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format "Jan 2006" }}</time></li>
     {{- end }}
   </ul>
   {{- if gt $pag.TotalPages 1 }}

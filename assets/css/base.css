@@ -1,7 +1,7 @@
 /* What every page needs whatever the theme: reset, reading text, code, focus. Colours and type come from theme.css. */
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 1rem; }
-body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--body); font-size: 1.125rem; line-height: 1.65; }
+body { overflow-wrap: break-word; margin: 0; background: var(--bg); color: var(--text); font-family: var(--body); font-size: 1.125rem; line-height: 1.65; }
 img { max-width: 100%; height: auto; display: block; }
 a { color: var(--accent); text-decoration-thickness: .08em; text-underline-offset: .18em; }
 a:hover { text-decoration-thickness: .16em; }
@@ -12,6 +12,7 @@ ul.plain, .posts, .tags, .terms, .elsewhere, nav ul { list-style: none; margin: 
 .skip:focus { left: .5rem; }
 time { font-variant-numeric: tabular-nums; }
 .eyebrow, .meta { margin: 0; }
+.eyebrow a { display: inline-block; padding: .2rem 0; min-height: 1.75rem; }
 
 .prose { max-width: 38rem; }
 .prose > * { margin: 0 0 1.25em; }
@@ -29,9 +30,10 @@ time { font-variant-numeric: tabular-nums; }
 .prose th, .prose td { border-bottom: 1px solid var(--rule); padding: .45em .7em; text-align: left; }
 .prose iframe { max-width: 100%; }
 .prose a { overflow-wrap: anywhere; }
-code, pre { font-family: var(--mono, ui-monospace, "SF Mono", Menlo, Consolas, monospace); font-size: .88em; }
+code, pre { font-family: var(--mono, ui-monospace, "SF Mono", Menlo, Consolas, monospace); font-size: .9em; }
 :not(pre) > code { background: var(--surface); padding: .12em .35em; overflow-wrap: anywhere; }
-pre { background: var(--surface); padding: 1rem 1.1rem; overflow-x: auto; line-height: 1.5; tab-size: 4; }
+pre code { font-size: 1em; }
+pre { font-size: .9em; background: var(--surface); padding: 1rem 1.1rem; overflow-x: auto; line-height: 1.5; tab-size: 4; }
 .highlight pre { margin: 0; }
 .chroma .c, .chroma .c1, .chroma .cm, .chroma .cs { color: var(--muted); }
 .chroma .k, .chroma .kd, .chroma .kn, .chroma .kr, .chroma .kt, .chroma .kc { font-weight: 600; }
@@ -40,3 +42,19 @@ pre { background: var(--surface); padding: 1rem 1.1rem; overflow-x: auto; line-h
 :root { --code-string: #1d6b3f; --code-number: #7a3fae; }
 @media (prefers-color-scheme: dark) { :root { --code-string: #8fd0a6; --code-number: #cdb0f2; } }
 @media (prefers-reduced-motion: no-preference) { a { transition: color .15s, background-color .15s; } }
+.en { font-size: .8em; font-weight: 600; border: 1px solid currentColor; border-radius: 3px; padding: 0 .3em; margin-left: .3em; white-space: nowrap; }
+h1, h2, h3, .posts a, .pager a, .prose { overflow-wrap: anywhere; }
+.posts a, .pager a, .latest { min-width: 0; }
+nav ul { flex-wrap: wrap; }
+.terms a { display: inline-block; padding: .3rem 0; }
+.terms, .tags { overflow-wrap: anywhere; }
+.terms li { break-inside: avoid; }
+.tags li, .tags a { min-width: 0; }
+
+/* On paper: black on white, the text only, code wrapped so no line is lost. */
+@media print {
+  *, *::before { background: none !important; color: #000 !important; }
+  .site-header nav, .side nav, .skip, .find, .tags, .pager, .prose iframe { display: none !important; }
+  .prose a { text-decoration: underline !important; }
+  pre, pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
+}

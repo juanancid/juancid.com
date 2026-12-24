@@ -1,0 +1,93 @@
+/* Capas: the archive as strata. The newest year is the surface; each older year lies one layer deeper. */
+@font-face { font-family: Archivo; src: url(/fonts/archivo.woff2) format("woff2"); font-weight: 400 800; font-stretch: 100% 125%; font-display: swap; }
+@font-face { font-family: Archivo; src: url(/fonts/archivo-italic.woff2) format("woff2"); font-weight: 400 700; font-style: italic; font-display: swap; }
+:root {
+  --bg: #fff; --surface: #f1eff4; --text: #1b1622; --muted: #655e70; --rule: #dcd7e2; --accent: #a02c56;
+  --body: Archivo, "Helvetica Neue", Arial, sans-serif; --head: var(--body);
+}
+@media (prefers-color-scheme: dark) { :root { --bg: #141218; --surface: #221e29; --text: #ece8f1; --muted: #a8a0b4; --rule: #37313f; --accent: #ff9f7a; } }
+.l0 { --ground: #4a2a66; --on: #fff; }
+.l1 { --ground: #9d3a68; --on: #fff; }
+.l2 { --ground: #f27562; --on: #1b1622; }
+.l3 { --ground: #ff9f5a; --on: #1b1622; }
+.l4 { --ground: #ffd166; --on: #1b1622; }
+.l5 { --ground: #a5d6b0; --on: #1b1622; }
+.l6 { --ground: #6cbcc9; --on: #1b1622; }
+.l7 { --ground: #2c6596; --on: #fff; }
+.band { padding-inline: max(1.25rem, calc((100vw - 68rem) / 2)); }
+
+.site-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .25rem 2rem; padding-block: 1.1rem; }
+.brand { color: var(--text); text-decoration: none; font-weight: 700; padding: .5rem 0; }
+.brand-blog { font-weight: 400; margin-left: .6rem; }
+.home .brand-blog { display: none; }
+.site-header ul { display: flex; gap: 1.5rem; }
+.site-header nav a { display: block; color: var(--text); text-decoration: none; padding: .5rem 0; }
+.site-header nav a:hover, .site-header nav a[aria-current] { text-decoration: underline; text-decoration-thickness: .16em; text-underline-offset: .35em; }
+
+.hero { padding-block: clamp(1.5rem, 4vw, 3.5rem) clamp(2.5rem, 5vw, 4.5rem); }
+.hero h1 { font-stretch: 125%; font-weight: 800; font-size: clamp(2.9rem, 9.6vw, 8rem); line-height: .92; letter-spacing: -.035em; }
+.tagline { font-size: clamp(1.2rem, 1rem + 1vw, 1.6rem); line-height: 1.35; margin: 1.5rem 0 0; }
+.who { max-width: 44rem; margin: 1.25rem 0 0; }
+.who strong { color: var(--text); }
+
+.layer { background: var(--ground); color: var(--on); --focus: var(--on); display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 1rem 2rem; padding-block: 2.5rem 3rem; }
+.layer h2 { font-stretch: 125%; font-weight: 800; font-size: 4rem; line-height: .9; letter-spacing: -.04em; }
+.layer li { display: flex; justify-content: space-between; align-items: baseline; gap: 1.5rem; border-top: 1px solid color-mix(in srgb, var(--on) 28%, transparent); }
+.layer li:first-child { border-top: 0; }
+.layer a { font-size: 1.2rem; color: inherit; text-decoration: none; padding: .55rem 0; line-height: 1.35; font-weight: 500; flex: 1; }
+.layer a:hover { text-decoration: underline; }
+.layer time { font-size: .95rem; white-space: nowrap; }
+.layer .latest { display: block; padding-bottom: 1.25rem; }
+.latest a { display: block; padding: 0; font-weight: 700; font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem); line-height: 1.1; letter-spacing: -.01em; word-spacing: .06em; }
+.latest p { margin: .75rem 0 .5rem; max-width: 38rem; }
+
+.post-header { background: var(--ground, var(--surface)); color: var(--on, var(--text)); --focus: var(--on); padding-block: clamp(2rem, 5vw, 4rem); }
+.post-header h1 { font-weight: 800; font-size: clamp(2rem, 1.3rem + 3.2vw, 3.6rem); line-height: 1.04; letter-spacing: -.015em; word-spacing: .08em; max-width: 52rem; }
+.post-header .eyebrow { margin-bottom: .75rem; }
+.post-header .eyebrow a { color: inherit; }
+.post-header .eyebrow a::first-letter { text-transform: uppercase; }
+.post-header .meta { margin-top: 1.1rem; }
+.post > .hero { padding: 0; margin: 2.5rem auto 0; }
+.post > .hero, .prose, .tags, .pager { width: calc(100% - 2.5rem); max-width: 38rem; margin-inline: auto; }
+.post > .hero img { width: 100%; max-height: 26rem; object-fit: cover; }
+.prose { margin-top: 2.25rem; }
+.tags { display: flex; flex-wrap: wrap; gap: 0 1rem; margin-top: 2.5rem; font-size: 1rem; }
+.tags a { color: var(--muted); padding: .35rem 0; display: block; }
+.pager { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
+.pager a { color: var(--text); font-weight: 600; line-height: 1.35; text-decoration: none; }
+.pager a:hover { text-decoration: underline; }
+.pager span { display: block; color: var(--muted); font-weight: 400; font-size: .95rem; }
+.pager .next { grid-column: 2; }
+
+.archive, .intro { padding-block: 2.5rem; }
+.archive h1, .intro h1 { font-weight: 800; font-size: clamp(2.2rem, 1.5rem + 3vw, 3.6rem); letter-spacing: -.03em; margin-bottom: 1.5rem; }
+.archive h1::first-letter { text-transform: uppercase; }
+.archive .eyebrow { color: var(--muted); }
+.archive .posts li { display: flex; justify-content: space-between; align-items: baseline; gap: 1.5rem; border-top: 1px solid var(--rule); }
+.archive .posts a { color: var(--text); text-decoration: none; padding: .6rem 0; font-weight: 500; line-height: 1.35; flex: 1; }
+.archive .posts a:hover { text-decoration: underline; }
+.archive .posts time { color: var(--muted); font-size: .95rem; white-space: nowrap; }
+.archive .pager { width: 100%; max-width: none; }
+.terms { columns: 2 min(14rem, 100%); }
+.terms a { display: inline-block; padding: .3rem 0; }
+
+.site-footer { background: #17101f; color: #fff; padding-block: 2.25rem; margin-top: 5rem; --focus: #fff; }
+.home .site-footer { margin-top: 0; }
+.elsewhere { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.elsewhere a { color: #fff; display: block; padding: .5rem 0; }
+.site-footer p { margin: 1rem 0 0; }
+@media (max-width: 48rem) {
+  .layer { grid-template-columns: minmax(0, 1fr); padding-block: 1.75rem 2rem; }
+  .layer h2 { font-size: 3.2rem; }
+}
+body { word-spacing: .04em; }
+.post .post-header { padding-inline: max(1.25rem, calc((100vw - 38rem) / 2)); }
+.archive .posts li::before { content: ""; width: .8rem; height: .8rem; background: var(--ground); align-self: center; margin-right: -.6rem; flex: none; }
+/* At night the layers are dark ground, and the year's colour stays in its edge and its number. */
+@media (prefers-color-scheme: dark) {
+  .layer, .post-header { background: #1f1b27; color: #ece8f1; --on: #ece8f1; --focus: #ece8f1; border-top: 5px solid var(--ground); }
+  .layer h2, .post-header .eyebrow a { color: var(--ground); }
+  .l0 { --ground: #b48be0; }
+  .l1 { --ground: #ea7fae; }
+  .l7 { --ground: #7db4e6; }
+}

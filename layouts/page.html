@@ -1,6 +1,6 @@
 {{ define "main" }}
 <article class="post"{{ with .Params.textlang }} lang="{{ . }}"{{ end }}>
-  <header class="post-header">
+  <header class="post-header band l{{ partial "layer.html" (cond (eq .Section "posts") .Date.Year (index (where site.RegularPages "Section" "posts") 0).Date.Year) }}">
     {{- if eq .Section "posts" }}
     {{- partial "category.html" . }}
     {{- end }}

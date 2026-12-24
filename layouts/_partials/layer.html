@@ -1,0 +1,3 @@
+{{- /* The colour of a year, for good: 2022 lies at the bottom, each new year is a layer on top, and the
+       eight colours in theme.css start again after 2029. Nothing to do when a year begins. */ -}}
+{{- return (mod (sub (int .) 2022) 8) -}}
