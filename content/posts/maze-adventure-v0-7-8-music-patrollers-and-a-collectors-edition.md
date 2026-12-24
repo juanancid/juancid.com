@@ -1,6 +1,7 @@
 ---
 title: "Maze Adventure v0.7.8 — Music, Patrollers… and a Collector’s Edition?!"
 date: 2025-07-24T10:40:01Z
+textlang: "en"
 url: "/2025/07/24/maze-adventure-v0-7-8-music-patrollers-and-a-collectors-edition/"
 categories: ["sin-categoria"]
 tags: []

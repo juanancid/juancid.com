@@ -1,6 +1,7 @@
 ---
 title: "Appium error: bundletool.jar cannot be found"
 date: 2022-04-12T15:01:00Z
+textlang: "en"
 url: "/2022/04/12/appium-error-bundletool-jar-cannot-be-found/"
 categories: ["tools"]
 tags: ["appium"]

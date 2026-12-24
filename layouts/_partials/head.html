@@ -7,8 +7,8 @@
 <meta name="author" content="{{ site.Params.author }}">
 <link rel="canonical" href="{{ .Permalink }}">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#17181b" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="{{ site.Params.themeLight }}" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="{{ site.Params.themeDark }}" media="(prefers-color-scheme: dark)">
 <meta property="og:site_name" content="{{ site.Title }}">
 <meta property="og:title" content="{{ cond .IsHome site.Params.author .Title }}">
 <meta property="og:description" content="{{ $desc }}">
@@ -30,6 +30,9 @@
 {{- with site.Home.OutputFormats.Get "rss" }}
 <link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ .Permalink }}">
 {{- end }}
-{{- $css := resources.Get "css/main.css" | minify | fingerprint }}
+{{- range site.Params.fontPreload }}
+<link rel="preload" href="/fonts/{{ . }}" as="font" type="font/woff2" crossorigin>
+{{- end }}
+{{- $css := slice (resources.Get "css/base.css") (resources.Get "css/theme.css") | resources.Concat "css/main.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">

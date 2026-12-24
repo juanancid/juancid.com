@@ -1,12 +1,12 @@
 {{ define "main" }}
-<article class="post">
+<article class="post"{{ with .Params.textlang }} lang="{{ . }}"{{ end }}>
   <header class="post-header">
     {{- if eq .Section "posts" }}
-    {{- with .GetTerms "categories" }}{{ with index . 0 }}<p class="eyebrow"><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></p>{{ end }}{{ end }}
+    {{- partial "category.html" . }}
     {{- end }}
     <h1>{{ .Title }}</h1>
     {{- if eq .Section "posts" }}
-    <p class="meta">{{ partial "date.html" .Date }} · {{ .ReadingTime }} min de lectura</p>
+    <p class="meta" lang="es">{{ partial "date.html" .Date }} · {{ .ReadingTime }} min de lectura</p>
     {{- end }}
   </header>
   {{- with .Params.image }}
@@ -17,9 +17,9 @@
   </div>
   {{- if eq .Section "posts" }}
   {{- with .GetTerms "tags" }}
-  <ul class="tags" aria-label="Etiquetas">{{ range . }}<li><a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a></li>{{ end }}</ul>
+  <ul class="tags" lang="es" aria-label="Etiquetas">{{ range . }}<li><a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a></li>{{ end }}</ul>
   {{- end }}
-  <nav class="pager" aria-label="Más artículos">
+  <nav class="pager" lang="es" aria-label="Más artículos">
     {{- with .NextInSection }}<a class="prev" href="{{ .RelPermalink }}"><span>Más reciente</span>{{ .Title }}</a>{{ end }}
     {{- with .PrevInSection }}<a class="next" href="{{ .RelPermalink }}"><span>Anterior</span>{{ .Title }}</a>{{ end }}
   </nav>

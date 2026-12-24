@@ -1,6 +1,7 @@
 ---
 title: "How Cabify speed up backend development"
 date: 2022-06-02T14:21:40Z
+textlang: "en"
 url: "/2022/06/02/how-cabify-speed-up-backend-development/"
 categories: []
 tags: ["golang", "software-engineer"]
