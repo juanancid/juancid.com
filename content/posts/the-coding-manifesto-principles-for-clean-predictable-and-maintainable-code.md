@@ -1,6 +1,7 @@
 ---
 title: "The Coding Manifesto: Principles for clean, predictable, and maintainable code"
 date: 2025-05-05T05:30:00Z
+textlang: "en"
 url: "/2025/05/05/the-coding-manifesto-principles-for-clean-predictable-and-maintainable-code/"
 categories: ["software-engineer"]
 tags: []

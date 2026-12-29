@@ -1,0 +1,31 @@
+{{ define "main" }}
+<article class="post"{{ with .Params.textlang }} lang="{{ . }}"{{ end }}>
+  <header class="post-header band l{{ partial "layer.html" (cond (eq .Section "posts") .Date.Year (index (where site.RegularPages "Section" "posts") 0).Date.Year) }}">
+    {{- if eq .Section "posts" }}
+    {{- partial "category.html" . }}
+    {{- end }}
+    <h1>{{ .Title }}</h1>
+    {{- with .Params.other }}
+    <p class="meta">{{ if eq $.Params.textlang "en" }}<a href="{{ . }}" lang="es" hreflang="es">En español</a>{{ else }}<a href="{{ . }}" lang="en" hreflang="en">In English</a>{{ end }}</p>
+    {{- end }}
+    {{- if eq .Section "posts" }}
+    <p class="meta" lang="es">{{ partial "date.html" .Date }} · {{ .ReadingTime }} min de lectura</p>
+    {{- end }}
+  </header>
+  {{- with .Params.image }}
+  <figure class="hero">{{ partial "img.html" (dict "src" . "alt" "" "eager" true "sizes" "(min-width: 52rem) 50rem, 100vw") }}</figure>
+  {{- end }}
+  <div class="prose">
+  {{ .Content }}
+  </div>
+  {{- if eq .Section "posts" }}
+  {{- with .GetTerms "tags" }}
+  <ul class="tags" lang="es" aria-label="Etiquetas">{{ range . }}<li><a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a></li>{{ end }}</ul>
+  {{- end }}
+  <nav class="pager" lang="es" aria-label="Más artículos">
+    {{- with .NextInSection }}<a class="prev" href="{{ .RelPermalink }}"><span>Más reciente</span>{{ .Title }}</a>{{ end }}
+    {{- with .PrevInSection }}<a class="next" href="{{ .RelPermalink }}"><span>Anterior</span>{{ .Title }}</a>{{ end }}
+  </nav>
+  {{- end }}
+</article>
+{{ end }}

@@ -1,0 +1,24 @@
+{{ define "main" }}
+<section class="hero band">
+  <h1>{{ site.Title }}</h1>
+  <p class="tagline" lang="en">{{ site.Params.tagline }}</p>
+  <p class="who"><strong>Hola, soy Juanan Cid.</strong> {{ site.Params.description }} {{ site.Params.blurb }}</p>
+</section>
+{{- $posts := where site.RegularPages "Section" "posts" }}
+{{- range $i, $_ := $posts.GroupByDate "2006" }}
+<section class="layer band l{{ partial "layer.html" .Key }}" aria-labelledby="y{{ .Key }}">
+  <h2 id="y{{ .Key }}">{{ .Key }}</h2>
+  <ul class="posts">
+    {{- range $j, $p := .Pages }}
+    {{- if and (eq $i 0) (eq $j 0) }}
+    <li class="latest">{{ partial "post-link.html" . }}
+      <p>{{ .Summary | plainify | htmlUnescape | truncate 200 "…" }}</p>
+      {{ partial "date.html" .Date }}</li>
+    {{- else }}
+    <li>{{ partial "post-link.html" . }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format "2 Jan" }}</time></li>
+    {{- end }}
+    {{- end }}
+  </ul>
+</section>
+{{- end }}
+{{ end }}

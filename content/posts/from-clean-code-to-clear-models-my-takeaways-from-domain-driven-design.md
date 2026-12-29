@@ -1,6 +1,7 @@
 ---
 title: "From Clean Code to Clear Models: My takeaways from Domain-Driven Design"
 date: 2025-05-26T06:54:19Z
+textlang: "en"
 url: "/2025/05/26/from-clean-code-to-clear-models-my-takeaways-from-domain-driven-design/"
 categories: ["tecnologia"]
 tags: []

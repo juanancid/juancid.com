@@ -1,0 +1,3 @@
+{{- with .GetTerms "categories" }}{{ with index . 0 }}{{ if ne .RelPermalink "/category/sin-categoria/" }}
+    <p class="eyebrow" lang="es"><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></p>
+{{- end }}{{ end }}{{ end -}}

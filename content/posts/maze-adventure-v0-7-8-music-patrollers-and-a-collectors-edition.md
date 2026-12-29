@@ -1,6 +1,7 @@
 ---
 title: "Maze Adventure v0.7.8 — Music, Patrollers… and a Collector’s Edition?!"
 date: 2025-07-24T10:40:01Z
+textlang: "en"
 url: "/2025/07/24/maze-adventure-v0-7-8-music-patrollers-and-a-collectors-edition/"
 categories: ["sin-categoria"]
 tags: []
@@ -56,7 +57,7 @@ It’s just pure joy.
 
 🎥 **Watch the ad here** →
 
-{{< youtube c7z-umfRKHs >}}
+{{< youtube id="c7z-umfRKHs" loading="lazy" title="Maze Adventure v0.7.8, 1" >}}
 
 ---
 
@@ -66,7 +67,7 @@ Of course. This is the actual gameplay update (v0.7.8) and what the game really 
 
 ▶️ **Devlog 7 — Watch Maze Adventure with Music for the First Time**:
 
-{{< youtube JBwgBQ9wyG0 >}}
+{{< youtube id="JBwgBQ9wyG0" loading="lazy" title="Maze Adventure v0.7.8, 2" >}}
 
 ---
 

@@ -1,6 +1,7 @@
 ---
 title: "What is Appium and how to install it"
 date: 2022-04-09T14:58:00Z
+textlang: "en"
 url: "/2022/04/09/what-is-appium-and-how-to-install-it/"
 categories: ["tools"]
 tags: ["appium"]
