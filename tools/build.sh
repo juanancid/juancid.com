@@ -16,4 +16,6 @@ if ! bin/hugo version 2>/dev/null | grep -q "v$HUGO_VERSION-"; then
 fi
 
 bin/hugo --cleanDestinationDir --minify ${HUGO_BASEURL:+--baseURL "$HUGO_BASEURL"}
+# The commit this build comes from, so that anyone can tell what the site is serving.
+echo "${CF_PAGES_COMMIT_SHA:-$(git rev-parse HEAD)}" > public/version.txt
 python3 -I tools/check_site.py

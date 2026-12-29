@@ -12,15 +12,15 @@ The source of **[juancid.com](https://juancid.com/)**: every post since February
 
 ```mermaid
 flowchart LR
-    A["Markdown<br/>content/posts/"] --> B["Branch +<br/>pull request"]
-    B --> C["hugo<br/>build"]
-    C --> D{"tools/check_site.py"}
-    D -- "fails" --> B
-    D -- "ok" --> E["Merge<br/>into main"]
-    E --> F(("juancid.com"))
+    A["Markdown<br/>content/posts/"] --> B["Branch<br/>and its preview"]
+    B --> C["Merge into main,<br/>on this machine"]
+    C --> D{"tools/publish.sh<br/>build + checks"}
+    D -- "fails" --> A
+    D -- "ok" --> E["Push"]
+    E --> F(("The site"))
 ```
 
-`main` is protected: nothing lands on it without a pull request, and every merge is a deliberate yes. Only text ready to be read enters this repository; drafts live elsewhere until they are.
+What a reader can see goes through a branch and its preview first; the rest goes straight to `main`. Either way `publish.sh` builds the exact commit from a clean copy before pushing it, then waits until the site serves it: `/version.txt` says which commit that is. History is never rewritten: `main` accepts no force push and no deletion. Only text ready to be read enters this repository; drafts live elsewhere until they are.
 
 ## Build it
 
@@ -56,6 +56,7 @@ bin/hugo server                          # preview at http://localhost:1313
 | Script | When it runs | What it does |
 |---|---|---|
 | [`build.sh`](tools/build.sh) | Every build | The pinned Hugo, checksum verified, then the build and the checks |
+| [`publish.sh`](tools/publish.sh) | To publish `main` | Builds the commit from a clean copy, pushes it, waits until the site serves it |
 | [`check_site.py`](tools/check_site.py) | Every build | Legacy URLs resolve, no drafts, no broken local link or image |
 | [`check_theme.py`](tools/check_theme.py) | By hand, after a change of theme | Opens the site in a headless Chromium at four widths, light and dark: sideways scroll, contrast, tap size, images, fonts |
 | [`import_wxr.py`](tools/import_wxr.py) | Once, at the migration | WordPress export (WXR) → Markdown, taking only published posts and the media they use |
